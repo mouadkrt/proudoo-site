@@ -52,12 +52,19 @@
   <h2>Comment l'obtenir</h2>
   <ol>
     <li>Notez l'<strong>adresse courriel de votre compte parent</strong> Proudoo (celle que vous utilisez pour vous connecter).</li>
-    <li>Écrivez-nous sur WhatsApp avec : « <em>Pass Famille, mensuel</em> » ou « <em>annuel</em> », et cette adresse courriel.</li>
+    <li>Copiez le message de l'offre choisie ci-dessous, puis collez-le dans WhatsApp en ajoutant cette adresse courriel.</li>
     <li>Nous vous envoyons les coordonnées bancaires pour le virement.</li>
     <li>Envoyez-nous la preuve du virement sur la même conversation.</li>
     <li>Votre famille est activée <strong>sous 24 heures</strong>. Fermez puis rouvrez l'application : les nouvelles fonctions apparaissent.</li>
   </ol>
-  <p><a class="button" href="https://wa.me/qr/YB2WMHHIQSSWF1" rel="nofollow">Écrire sur WhatsApp</a></p>
+  <div class="card copy-msg">
+    <p class="meta">Message à copier, puis à coller dans WhatsApp :</p>
+    <p class="copy-text">Bonjour, je souhaite le Pass Famille mensuel (39 DH). Courriel de mon compte parent : </p>
+    <p><button type="button" class="button copy-btn" data-copy="Bonjour, je souhaite le Pass Famille mensuel (39 DH). Courriel de mon compte parent : " data-done="Copié ✓ Collez-le dans WhatsApp" data-goatcounter-click="pass-copy-month">Copier : mensuel</button></p>
+    <p class="copy-text">Bonjour, je souhaite le Pass Famille annuel (299 DH). Courriel de mon compte parent : </p>
+    <p><button type="button" class="button copy-btn" data-copy="Bonjour, je souhaite le Pass Famille annuel (299 DH). Courriel de mon compte parent : " data-done="Copié ✓ Collez-le dans WhatsApp" data-goatcounter-click="pass-copy-year">Copier : annuel</button></p>
+  </div>
+  <p><a class="button" href="https://wa.me/qr/YB2WMHHIQSSWF1" target="_blank" rel="noopener nofollow" data-goatcounter-click="pass-whatsapp">Écrire sur WhatsApp <span class="sr-only">(s’ouvre dans un nouvel onglet)</span></a></p>
   <p class="meta">Pas de WhatsApp ? Écrivez à <a href="mailto:support@proudoo.app?subject=Pass%20Famille">support@proudoo.app</a>.</p>
 
   <h2>Questions fréquentes</h2>
@@ -79,5 +86,20 @@
 <a class="to-top" href="#" aria-label="Revenir en haut" title="Revenir en haut" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <div class="site-switch" role="group" aria-label="Affichage et langue"><button type="button" class="theme-toggle" hidden><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="lang-switch"><a href="/pass/en/" hreflang="en" lang="en" aria-label="English" data-goatcounter-click="lang-switch-to-en">EN</a><span aria-current="true">FR</span><a href="/pass/ar/" hreflang="ar" lang="ar" aria-label="العربية" data-goatcounter-click="lang-switch-to-ar">AR</a></div></div>
 <script src="/assets/switch.js" defer></script>
+<script>
+document.querySelectorAll('.copy-btn').forEach(function (b) {
+  var label = b.textContent;
+  b.addEventListener('click', function () {
+    var text = b.getAttribute('data-copy');
+    function ok() { b.textContent = b.getAttribute('data-done'); setTimeout(function () { b.textContent = label; }, 2500); }
+    function fallback() {
+      var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', '');
+      t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); ok(); } catch (e) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
+  });
+});
+</script>
 </body>
 </html>

@@ -52,12 +52,19 @@
   <h2>How to get it</h2>
   <ol>
     <li>Note the <strong>email of your Proudoo parent account</strong> (the one you sign in with).</li>
-    <li>Message us on WhatsApp with: "<em>Family Pass, monthly</em>" or "<em>yearly</em>", and that email.</li>
+    <li>Copy the message for the plan you want below, then paste it into WhatsApp and add that email.</li>
     <li>We send you the bank details for the transfer.</li>
     <li>Send us the transfer receipt in the same chat.</li>
     <li>Your family is activated <strong>within 24 hours</strong>. Close and reopen the app: the new features appear.</li>
   </ol>
-  <p><a class="button" href="https://wa.me/qr/YB2WMHHIQSSWF1" rel="nofollow">Message us on WhatsApp</a></p>
+  <div class="card copy-msg">
+    <p class="meta">Message to copy, then paste into WhatsApp:</p>
+    <p class="copy-text">Hello, I would like the Proudoo Family Pass, monthly (39 MAD). My parent account email: </p>
+    <p><button type="button" class="button copy-btn" data-copy="Hello, I would like the Proudoo Family Pass, monthly (39 MAD). My parent account email: " data-done="Copied ✓ Paste it into WhatsApp" data-goatcounter-click="pass-copy-month">Copy: monthly</button></p>
+    <p class="copy-text">Hello, I would like the Proudoo Family Pass, yearly (299 MAD). My parent account email: </p>
+    <p><button type="button" class="button copy-btn" data-copy="Hello, I would like the Proudoo Family Pass, yearly (299 MAD). My parent account email: " data-done="Copied ✓ Paste it into WhatsApp" data-goatcounter-click="pass-copy-year">Copy: yearly</button></p>
+  </div>
+  <p><a class="button" href="https://wa.me/qr/YB2WMHHIQSSWF1" target="_blank" rel="noopener nofollow" data-goatcounter-click="pass-whatsapp">Message us on WhatsApp <span class="sr-only">(opens in a new tab)</span></a></p>
   <p class="meta">No WhatsApp? Write to <a href="mailto:support@proudoo.app?subject=Family%20Pass">support@proudoo.app</a>.</p>
 
   <h2>Questions</h2>
@@ -79,5 +86,20 @@
 <a class="to-top" href="#" aria-label="Back to top" title="Back to top" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <div class="site-switch" role="group" aria-label="Display and language"><button type="button" class="theme-toggle" hidden><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="lang-switch"><span aria-current="true">EN</span><a href="/pass/" hreflang="fr" lang="fr" aria-label="Français" data-goatcounter-click="lang-switch-to-fr">FR</a><a href="/pass/ar/" hreflang="ar" lang="ar" aria-label="العربية" data-goatcounter-click="lang-switch-to-ar">AR</a></div></div>
 <script src="/assets/switch.js" defer></script>
+<script>
+document.querySelectorAll('.copy-btn').forEach(function (b) {
+  var label = b.textContent;
+  b.addEventListener('click', function () {
+    var text = b.getAttribute('data-copy');
+    function ok() { b.textContent = b.getAttribute('data-done'); setTimeout(function () { b.textContent = label; }, 2500); }
+    function fallback() {
+      var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', '');
+      t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); ok(); } catch (e) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
+  });
+});
+</script>
 </body>
 </html>

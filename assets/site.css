@@ -250,3 +250,7 @@ html[lang="ar"] .eyebrow, html[lang="ar"] .research-tag { letter-spacing: 0; tex
 [dir="rtl"] .anim-prev svg, [dir="rtl"] .anim-next svg { transform: scaleX(-1); }
 .ltr { direction: ltr; unicode-bidi: isolate; }
 html[lang="ar"] .research-tag, html[lang="ar"] .cont-guide span, html[lang="ar"] .cont-step b { font-family: "Noto Sans Arabic", sans-serif; }
+
+/* Pass page: message to copy into WhatsApp */
+.copy-msg .copy-text { font-weight: 600; margin: 12px 0 6px; }
+.copy-msg .copy-btn { border: 0; cursor: pointer; font: inherit; }
